@@ -564,3 +564,69 @@ tr:last-child td {
     padding: 3.5rem 0 4.5rem;
   }
 }
+
+/* ---------- Form (activare cod) ---------- */
+
+.form {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.form input {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.form input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+.form .code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.form button.btn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  justify-self: start;
+}
+
+.form button.btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.form-status.ok {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.form-status.err {
+  color: #9b2c2c;
+  font-weight: 600;
+}
