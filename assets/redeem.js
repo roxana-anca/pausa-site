@@ -13,12 +13,13 @@
       loginOther: 'Nu te-am putut conecta. Scrie-ne la support@getpausa.com.',
       network: 'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.',
       empty: 'Scrie emailul, parola și codul.',
-      ok: 'Gata! {salon} are Standard gratuit până la {date}. Nu mai trebuie să faci nimic: planul se vede în aplicație, la Profil.',
+      ok: 'Gata! {salon} are Starter gratuit până la {date}. Nu mai trebuie să faci nimic: planul se vede în aplicație, la Profil.',
       invalid: 'Codul nu există sau nu mai e activ. Verifică literele și cifrele.',
       expired: 'Codul a expirat.',
       used_up: 'Codul a fost deja folosit de numărul maxim de saloane.',
       already_redeemed: 'Salonul tău a folosit deja acest cod.',
       not_salon: 'Contul acesta nu are un salon. Codurile se activează cu contul de salon.',
+      has_higher_plan: 'Salonul tău are deja un plan mai mare decât Starter, așa că acest cod nu i se aplică.',
       too_many_attempts: 'Prea multe încercări greșite. Încearcă din nou peste o oră.',
       generic: 'Codul nu a putut fi activat. Încearcă din nou.'
     },
@@ -28,12 +29,13 @@
       loginOther: 'We could not sign you in. Write to us at support@getpausa.com.',
       network: 'We could not reach the server. Check your internet connection and try again.',
       empty: 'Enter your email, password and code.',
-      ok: 'Done! {salon} has free Standard until {date}. Nothing else to do: you can see your plan in the app, under Profile.',
+      ok: 'Done! {salon} has free Starter until {date}. Nothing else to do: you can see your plan in the app, under Profile.',
       invalid: 'This code does not exist or is no longer active. Check the letters and numbers.',
       expired: 'This code has expired.',
       used_up: 'This code has already been used by the maximum number of salons.',
       already_redeemed: 'Your salon has already used this code.',
       not_salon: 'This account has no salon. Codes are activated with a salon account.',
+      has_higher_plan: 'Your salon already has a higher plan than Starter, so this code does not apply.',
       too_many_attempts: 'Too many wrong attempts. Please try again in an hour.',
       generic: 'The code could not be activated. Please try again.'
     }
@@ -91,7 +93,7 @@
         var d = res.data || {};
         if (res.status === 200 && d.ok) {
           var date = new Intl.DateTimeFormat(lang === 'ro' ? 'ro-RO' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
-            .format(new Date(d.standard_until));
+            .format(new Date(d.plan_until));
           show(T.ok.replace('{salon}', d.salon_name).replace('{date}', date), 'ok');
           codeInput.value = '';
         } else {
