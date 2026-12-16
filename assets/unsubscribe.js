@@ -1,5 +1,6 @@
-// Dezabonarea de la emailurile saloanelor (getpausa.com/unsubscribe/ și /ro/dezabonare/).
-// Linkul din fiecare email are un cod unic (?t=…). Nu cere cont: codul e suficient.
+// Dezabonarea de la emailurile și SMS-urile saloanelor (getpausa.com/unsubscribe/ și /ro/dezabonare/).
+// Linkul din fiecare email are un cod unic (?t=…); SMS-ul are un link scurt getpausa.com/u/<cod>,
+// pe care 404.html îl trimite aici ca ?c=<cod>. Nu cere cont: codul e suficient.
 // Nu se dezabonează la simpla deschidere a paginii (unele programe antivirus deschid linkurile singure).
 (function () {
   'use strict';
@@ -10,7 +11,7 @@
     ro: {
       loading: 'Se încarcă…',
       missing: 'Linkul nu e complet. Deschide din nou linkul „Dezabonează-te” din email.',
-      invalid: 'Linkul nu mai e valabil. Dacă primești în continuare emailuri nedorite, scrie-ne la support@getpausa.com.',
+      invalid: 'Linkul nu mai e valabil. Dacă primești în continuare mesaje nedorite, scrie-ne la support@getpausa.com.',
       question: 'Nu mai vrei emailuri de la {salon}?',
       already: 'Ești deja dezabonat de la {salon}.',
       one: 'Dezabonează-mă de la {salon}',
@@ -18,12 +19,16 @@
       working: 'Se salvează…',
       doneOne: 'Gata. Nu mai primești emailuri cu oferte de la {salon}.',
       doneAll: 'Gata. Nu mai primești emailuri cu oferte de la niciun salon din Pausa.',
-      network: 'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.'
+      network: 'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.',
+      smsMissing: 'Linkul nu e complet. Deschide din nou linkul de dezabonare din SMS.',
+      smsQuestion: 'Nu mai vrei SMS-uri de la {salon}?',
+      smsDoneOne: 'Gata. Nu mai primești SMS-uri cu oferte de la {salon}.',
+      smsDoneAll: 'Gata. Nu mai primești SMS-uri cu oferte de la niciun salon din Pausa.'
     },
     en: {
       loading: 'Loading…',
       missing: 'This link is incomplete. Open the “Unsubscribe” link from the email again.',
-      invalid: 'This link is no longer valid. If you keep getting unwanted emails, write to us at support@getpausa.com.',
+      invalid: 'This link is no longer valid. If you keep getting unwanted messages, write to us at support@getpausa.com.',
       question: 'Don’t want emails from {salon} anymore?',
       already: 'You’re already unsubscribed from {salon}.',
       one: 'Unsubscribe me from {salon}',
@@ -31,7 +36,11 @@
       working: 'Saving…',
       doneOne: 'Done. You won’t get offers by email from {salon} anymore.',
       doneAll: 'Done. You won’t get offers by email from any salon on Pausa anymore.',
-      network: 'We could not reach the server. Check your internet connection and try again.'
+      network: 'We could not reach the server. Check your internet connection and try again.',
+      smsMissing: 'This link is incomplete. Open the opt-out link from the text message again.',
+      smsQuestion: 'Don’t want text messages from {salon} anymore?',
+      smsDoneOne: 'Done. You won’t get offers by text from {salon} anymore.',
+      smsDoneAll: 'Done. You won’t get offers by text from any salon on Pausa anymore.'
     }
   }[lang];
 
@@ -41,7 +50,10 @@
   var status = document.getElementById('unsub-status');
   var btnOne = document.getElementById('unsub-one');
   var btnAll = document.getElementById('unsub-all');
-  var token = new URLSearchParams(window.location.search).get('t') || '';
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('t') || '';
+  var shortCode = params.get('c') || '';
+  var isSms = false;
 
   function show(text, kind) {
     status.textContent = text;
@@ -55,16 +67,16 @@
     }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); });
   }
 
-  if (!/^[0-9a-f-]{36}$/i.test(token)) { show(T.missing, 'err'); return; }
-
   var salon = '';
-  show(T.loading, '');
-  rpc('marketing_unsubscribe_info', { p_token: token })
+
+  function load() {
+    rpc('marketing_unsubscribe_info', { p_token: token })
     .then(function (res) {
       var d = res.data || {};
       if (res.status !== 200 || !d.ok) { show(T.invalid, 'err'); return; }
       salon = d.salon_name;
-      title.textContent = (d.unsubscribed ? T.already : T.question).replace('{salon}', salon);
+      isSms = d.channel === 'sms';
+      title.textContent = (d.unsubscribed ? T.already : (isSms ? T.smsQuestion : T.question)).replace('{salon}', salon);
       btnOne.textContent = T.one.replace('{salon}', salon);
       btnAll.textContent = T.all;
       btnOne.hidden = !!d.unsubscribed;
@@ -72,6 +84,25 @@
       show('', '');
     })
     .catch(function () { show(T.network, 'err'); });
+  }
+
+  if (/^[0-9a-f-]{36}$/i.test(token)) {
+    show(T.loading, '');
+    load();
+  } else if (/^[a-z0-9]{8}$/i.test(shortCode)) {
+    // Linkul scurt din SMS: aflăm codul complet de dezabonare
+    show(T.loading, '');
+    rpc('sms_code_token', { p_code: shortCode })
+      .then(function (res) {
+        if (res.status !== 200 || typeof res.data !== 'string') { show(T.invalid, 'err'); return; }
+        token = res.data;
+        load();
+      })
+      .catch(function () { show(T.network, 'err'); });
+  } else {
+    show(shortCode ? T.smsMissing : T.missing, 'err');
+    return;
+  }
 
   function unsubscribe(all) {
     btnOne.disabled = true;
@@ -81,7 +112,8 @@
       .then(function (res) {
         var d = res.data || {};
         if (res.status === 200 && d.ok) {
-          show((all ? T.doneAll : T.doneOne).replace('{salon}', salon), 'ok');
+          var done = isSms ? (all ? T.smsDoneAll : T.smsDoneOne) : (all ? T.doneAll : T.doneOne);
+          show(done.replace('{salon}', salon), 'ok');
           btnOne.hidden = true;
           btnAll.hidden = all;
         } else {

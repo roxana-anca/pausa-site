@@ -10,6 +10,15 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4f1eb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif' font-size='23' font-weight='600' fill='%2327382d'%3Ep.%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
+  <script>
+    // Linkul scurt de dezabonare din SMS-uri: getpausa.com/u/<cod> → pagina de dezabonare
+    (function () {
+      var m = window.location.pathname.match(/^\/u\/([a-z0-9]{8})\/?$/i);
+      if (!m) return;
+      var ro = (navigator.language || '').toLowerCase().indexOf('ro') === 0;
+      window.location.replace((ro ? '/ro/dezabonare/' : '/unsubscribe/') + '?c=' + encodeURIComponent(m[1]));
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
