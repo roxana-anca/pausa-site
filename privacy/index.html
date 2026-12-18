@@ -29,12 +29,12 @@
   <main id="main" class="page">
     <article class="wrap">
       <div class="prose">
-        <p class="notice" role="note">Preliminary version. The final version will be published when the app launches.</p>
+        <p class="notice" role="note">Preliminary version. The final version, with the company details, will be published when the app launches.</p>
 
         <h1>Pausa Privacy Policy</h1>
-        <p class="meta">Effective date: to be announced at launch</p>
+        <p class="meta">Last updated: 18 December 2026 · Effective date: to be announced at launch</p>
 
-        <p>This policy explains what personal data the operator of Pausa (company details will be published before launch) collects through the Pausa app, why, who receives it and what rights you have. Pausa lets clients find beauty salons and book appointments, and lets salons and their specialists manage those bookings.</p>
+        <p>This policy explains what personal data the operator of Pausa (company details will be published before launch) collects through the Pausa app and website, why, who receives it and what rights you have. Pausa lets clients find beauty salons, barbershops and spas and book appointments, and lets salons and their specialists manage those bookings and their clients.</p>
 
         <nav class="toc" aria-labelledby="toc-title">
           <h2 id="toc-title">Contents</h2>
@@ -63,23 +63,35 @@
         <h2 id="data-we-collect">2. Data we collect</h2>
         <h3>Data you give us</h3>
         <ul>
-          <li><strong>Account data:</strong> name, email address, password (stored only in encrypted, hashed form), phone number if you provide it, the type of account (client, salon or specialist), preferred language and city.</li>
-          <li><strong>Booking data:</strong> the salon, service, specialist, date, time, duration, price, status and any notes you add, plus cancellation details.</li>
+          <li><strong>Account data:</strong> name, email address, password (stored only in hashed form), phone number if you provide it, the type of account (client, salon or specialist), preferred language and city, and a profile photo if you add one.</li>
+          <li><strong>Date of birth</strong>, only if you add it to your profile. Salons where you have booked may use it to send you a birthday offer.</li>
+          <li><strong>Booking data:</strong> the salon, service, specialist, date, time, duration, price and how it was calculated (for example a discount, a referral code or a session package), status, any notes you add, and cancellation details.</li>
           <li><strong>Messages:</strong> what you write in the chat between a client and a salon, and whether it has been read.</li>
-          <li><strong>Reviews:</strong> your rating and review text, shown publicly with your name.</li>
-          <li><strong>Favorites and waiting lists:</strong> salons you save and slots you ask to be notified about.</li>
-          <li><strong>Salon and specialist data:</strong> business name, address, map position, phone, email, description, country, currency, time zone, opening hours, services, prices, team members, photos and portfolio images, and optionally a tax identification number.</li>
+          <li><strong>Reviews:</strong> your rating, review text and any photos you add, shown publicly with your name.</li>
+          <li><strong>Consultation forms:</strong> your answers to a salon's questions before an appointment. They may include health information, such as allergies or skin sensitivities. You send them only if you choose to, after giving your explicit consent, and only that salon sees them.</li>
+          <li><strong>Loyalty, gift cards, packages and offers:</strong> your loyalty points and rewards at each salon; gift cards you order (value, code, your name and, if you add them, the recipient's name, email or phone number and your message); session packages you buy; last-minute deals you claim; referral codes you share or use.</li>
+          <li><strong>Favorites, waiting lists, likes and comments</strong> on salon gallery posts.</li>
+          <li><strong>AI assistant:</strong> what you write to the assistant, only after you agree in the app (see section 5).</li>
+          <li><strong>Reports and blocks:</strong> content you report and the reason, and the users or salons you block.</li>
+          <li><strong>Salon and specialist data:</strong> business name, address, map position, phone, email, description, country, currency, time zone, opening hours, services, prices, team members, photos, portfolio and gallery images, optionally a tax identification number, and the salon's settings for loyalty, gift cards, packages, prices, cancellations and marketing.</li>
+          <li><strong>Before/after photos:</strong> a salon may photograph the result of your treatment. The salon must ask for your consent first. The photos appear publicly in the salon's gallery only if the salon confirms that you agreed, and never with your name.</li>
+          <li><strong>Salon subscriptions:</strong> the plan, billing period, status, renewal date and the store or payment provider used. Payments are processed by Apple, Google or Stripe; we never receive card numbers.</li>
         </ul>
+
         <h3>Data created when you use the app</h3>
         <ul>
-          <li><strong>Notifications</strong> we send you inside the app, and whether you read them.</li>
-          <li><strong>Device data for push notifications</strong> (after you allow them): a device token, the platform (iOS or Android) and the app language.</li>
-          <li><strong>Technical logs</strong> kept by our hosting provider, such as IP address, time of the request and error details, used for security and troubleshooting.</li>
+          <li>Notifications we send you inside the app, and whether you read them.</li>
+          <li>Records of the offer emails and text messages a salon sent you, whether they were delivered, and your unsubscribe choices.</li>
+          <li>Device data for push notifications (after you allow them): a device token, the platform (iOS or Android) and the app language.</li>
+          <li>Usage counters for limited features, such as the number of AI requests and of emails and text messages a salon sends each month, without their content.</li>
+          <li>Technical logs kept by our hosting provider, such as IP address, time of the request and error details, used for security and troubleshooting.</li>
         </ul>
+
         <h3>Data we do not collect</h3>
         <ul>
-          <li>We do not store your device's location on our servers. If you allow location access, the app uses it on your phone to show nearby salons and distances.</li>
-          <li>We do not process card or bank details. In this version, you pay the salon directly.</li>
+          <li>We do not store your device's location. If you allow location access, the app uses it on your phone to show nearby salons and distances. When you use “I need it NOW” with your location, the app sends your position to our server only to find the nearest free times, and we do not keep it.</li>
+          <li>We do not keep hidden photo data. Before a photo you upload is stored, the app removes its metadata, including the place where it was taken.</li>
+          <li>We do not process card or bank details. Clients pay the salon directly; salon subscriptions are paid through Apple, Google or Stripe.</li>
           <li>We do not use advertising, advertising identifiers or third-party analytics, and we do not track you across other apps or websites.</li>
         </ul>
 
@@ -90,44 +102,52 @@
               <tr><th scope="col">Purpose</th><th scope="col">Legal basis (EU/UK GDPR)</th></tr>
             </thead>
             <tbody>
-              <tr><td>Create and run your account, sign you in, reset your password</td><td>Performance of a contract</td></tr>
+              <tr><td>Create and run your account, sign you in, reset your password, send you emails about your account</td><td>Performance of a contract</td></tr>
               <tr><td>Show salons, services, prices and available times; make, change and cancel bookings</td><td>Performance of a contract</td></tr>
               <tr><td>Send booking notifications in the app and, if you allow them, push notifications</td><td>Performance of a contract; consent for push notifications</td></tr>
               <tr><td>Deliver chat messages between clients and salons</td><td>Performance of a contract</td></tr>
+              <tr><td>Run loyalty points, gift cards, session packages, last-minute deals and referral rewards</td><td>Performance of a contract</td></tr>
+              <tr><td>Send your consultation answers, which may include health information, to the salon you book with</td><td>Your explicit consent (Article 9(2)(a) GDPR), which you can withdraw at any time</td></tr>
+              <tr><td>Answer you through the AI assistant, or write a campaign text for a salon</td><td>Your consent, asked in the app before the first use</td></tr>
+              <tr><td>Deliver the offer emails and text messages, including birthday offers, that salons send to their own clients</td><td>The salon's legitimate interest in sending offers to its clients (and your consent where the law requires it). You can unsubscribe from every message or in the app's notification settings.</td></tr>
               <tr><td>Publish reviews and ratings</td><td>Legitimate interest in giving clients reliable information about salons</td></tr>
+              <tr><td>Sell and manage salon subscriptions</td><td>Performance of a contract; legal obligation for tax and accounting records</td></tr>
+              <tr><td>Moderate content and handle reports and blocks</td><td>Legitimate interest in a safe service; legal obligation</td></tr>
               <tr><td>Keep the service secure, prevent fraud and abuse, fix errors</td><td>Legitimate interest</td></tr>
               <tr><td>Respond to support requests and exercise of rights</td><td>Legal obligation; legitimate interest</td></tr>
               <tr><td>Comply with the law and respond to lawful requests</td><td>Legal obligation</td></tr>
             </tbody>
           </table>
         </div>
-        <p>We do not make decisions about you based solely on automated processing that have legal or similarly significant effects.</p>
+        <p>We do not make decisions about you based solely on automated processing that have legal or similarly significant effects. The AI assistant only suggests salons and texts; you decide what to do with them.</p>
 
         <h2 id="what-salons-see">4. What salons and specialists see</h2>
-        <p>When you book, the salon and the specialist you chose see your name, your contact details, the booking details and your notes. The salon also sees your booking history at that salon and can add private notes about your appointments. Salons use this data to provide the service you booked.</p>
-        <p>Salons and specialists may only use client data to manage bookings made through Pausa, and must comply with the data protection laws that apply to them.</p>
+        <p>When you book, the salon and the specialist you chose see your name, your contact details, the booking details and your notes. The salon also sees your booking history, loyalty points, packages and gift cards at that salon, your consultation answers for that salon, and your date of birth if you added it. It can add private notes about your appointments. Salons use this data to provide the service you booked.</p>
+        <p>For this client relationship, each salon is responsible for how it uses your data and must comply with the data protection laws that apply to it. For the offer messages a salon sends, the consultation forms it asks you to fill in and the before/after photos it takes, the salon decides what to send or collect, and we process that data on the salon's behalf.</p>
 
         <h2 id="sharing">5. Who we share data with</h2>
         <p>We do not sell your personal data, and we do not share it for targeted advertising. We share it only with:</p>
         <ul>
           <li><strong>Salons and specialists</strong> you book with, as described in section 4.</li>
-          <li><strong>Other users,</strong> for content that is public by design: salon profiles, services, prices, photos, specialist portfolios, and reviews with the reviewer's name.</li>
+          <li><strong>Other users</strong>, for content that is public by design: salon profiles, services, prices, photos, specialist portfolios, gallery posts and comments, before/after photos published with your consent (without your name), and reviews with the reviewer's name.</li>
           <li><strong>Service providers</strong> that process data on our behalf, under contract:
             <ul>
               <li>Supabase, Inc.: database, sign-in, file storage and server functions. Our database is hosted in Ireland (EU).</li>
-              <li>Google LLC (Firebase Cloud Messaging) and Apple Inc. (Apple Push Notification service): delivery of push notifications, once enabled.</li>
-              <li>Our email delivery provider: account and password-reset emails, and the offer emails salons send to their clients.</li>
+              <li>Resend, Inc.: delivery of account emails and of the offer emails salons send to their clients.</li>
               <li>Twilio Inc.: delivery of the text messages (SMS) with offers that salons send to their clients, once enabled.</li>
-              <li>Anthropic, PBC: the AI assistant (Claude), once enabled. It receives what you write to the assistant and the list of salons and services in your city; for salons, the request for a campaign text and the salon's services.</li>
+              <li>Google LLC (Firebase Cloud Messaging) and Apple Inc. (Apple Push Notification service): delivery of push notifications.</li>
+              <li>Anthropic, PBC: the AI assistant (Claude). It receives what you write to the assistant, together with the city you chose and the salons and services in it; for salons, the request for a campaign text and the salon's name, city and services. We do not send your name, email address or phone number. Anthropic does not use this data to train its models and keeps it only for a limited period, under its commercial terms.</li>
+              <li>Apple Inc., Google LLC and RevenueCat, Inc.: salon subscriptions bought in the app. RevenueCat receives an identifier of the salon and the purchase details.</li>
+              <li>Stripe, Inc. and its affiliates: salon subscriptions paid by card on our website. Stripe receives the salon owner's email address and the payment details.</li>
             </ul>
           </li>
-          <li><strong>Authorities,</strong> when the law requires it, or to protect the rights, safety and property of our users or of the operator of Pausa.</li>
-          <li><strong>A buyer or successor,</strong> if our business is merged, sold or reorganized. This policy will keep applying to your data.</li>
+          <li><strong>Authorities</strong>, when the law requires it, or to protect the rights, safety and property of our users or of the operator of Pausa.</li>
+          <li><strong>A buyer or successor</strong>, if our business is merged, sold or reorganized. This policy will keep applying to your data.</li>
         </ul>
         <p>If you tap a salon's address, the app opens Google Maps or Apple Maps. Those services apply their own privacy policies.</p>
 
         <h2 id="international-transfers">6. International transfers</h2>
-        <p>We are a US company, and our database is hosted in the EU. Some service providers, and our own staff, may access data from the United States or other countries. For data from the EU, UK or Switzerland, we rely on the European Commission's Standard Contractual Clauses, the EU-U.S. Data Privacy Framework where the recipient is certified, or another lawful transfer mechanism.</p>
+        <p>We are a US company, and our database is hosted in the EU. Some service providers (such as Anthropic, Resend, Twilio, RevenueCat and Stripe), and our own staff, may access data from the United States or other countries. For data from the EU, UK or Switzerland, we rely on the European Commission's Standard Contractual Clauses, the EU-U.S. Data Privacy Framework where the recipient is certified, or another lawful transfer mechanism.</p>
 
         <h2 id="retention">7. How long we keep data</h2>
         <div class="table-wrap">
@@ -137,9 +157,18 @@
             </thead>
             <tbody>
               <tr><td>Account data</td><td>While your account exists</td></tr>
-              <tr><td>Booking records</td><td>While the accounts involved exist, and for 3 years after the appointment, so that you and the salon can see the history and resolve disputes. After you delete your account, the salon keeps the record without your name, email or phone number.</td></tr>
+              <tr><td>Booking records</td><td>3 years after the appointment, so that you and the salon can see the history and resolve disputes. After that, or when you delete your account, we remove your name, contact details and notes from the record; the salon keeps only anonymous data for its statistics.</td></tr>
+              <tr><td>Consultation answers</td><td>Until you delete your account or the salon deletes them, and at most 3 years after the appointment</td></tr>
               <tr><td>Chat messages</td><td>Until the client or the salon deletes their account</td></tr>
               <tr><td>Reviews</td><td>Until you delete them or your account. After account deletion, published reviews stay under the name “Deleted user”.</td></tr>
+              <tr><td>Before/after photos</td><td>Until the salon deletes them. You can ask the salon, or us, to remove a photo of you at any time</td></tr>
+              <tr><td>Loyalty points and session packages</td><td>While your account exists</td></tr>
+              <tr><td>Gift cards</td><td>Until 3 years after the card is used up or expires. After you delete your account, without your name.</td></tr>
+              <tr><td>Offer emails and text messages sent by salons</td><td>12 months after sending</td></tr>
+              <tr><td>Unsubscribe choices</td><td>As long as needed to respect them (we keep only the email address or phone number)</td></tr>
+              <tr><td>AI assistant messages</td><td>We do not store them. Usage counters: 12 months.</td></tr>
+              <tr><td>Reports</td><td>3 years after they are handled</td></tr>
+              <tr><td>Subscription and billing records</td><td>As long as tax and accounting laws require (generally up to 7 years)</td></tr>
               <tr><td>In-app notifications</td><td>12 months</td></tr>
               <tr><td>Push device tokens</td><td>Until you sign out, delete your account, or the token stops working</td></tr>
               <tr><td>Technical logs</td><td>Up to 90 days</td></tr>
@@ -152,33 +181,33 @@
         <h2 id="deleting-your-account">8. Deleting your account</h2>
         <p>You can delete your account at any time from the app's settings. When you do:</p>
         <ul>
-          <li><strong>Clients:</strong> future bookings are cancelled, and your name, email and phone are removed from the salons' records. Your chat messages, favorites and waiting-list entries are deleted. Published reviews stay under “Deleted user”.</li>
-          <li><strong>Salon owners:</strong> the salon, its services, photos, bookings and messages are deleted.</li>
-          <li><strong>Specialists:</strong> your sign-in account is deleted. The salon keeps its team record for you, without a connection to your account.</li>
+          <li><strong>Clients:</strong> future bookings are cancelled, and your name, email, phone and notes are removed from the salons' records (bookings, salon notes, gift cards, deals, referrals and client lists). Your profile photo, chat messages, favorites, waiting-list entries, consultation answers, loyalty points, packages and records of offer messages are deleted. Your referral codes stop working and no longer show your name. Before/after photos are not linked to your account; to have a photo of you removed, ask the salon or us. Gift cards you ordered stay valid for their recipient, without your name. Published reviews stay under “Deleted user”.</li>
+          <li><strong>Salon owners:</strong> the salon and everything in it are deleted, including services, team, photos and other files, bookings, messages, campaigns and consultation answers. We keep only the subscription and billing records that tax law requires. A subscription bought through Apple or Google must also be cancelled in your Apple or Google account, because we cannot cancel it for you.</li>
+          <li><strong>Specialists:</strong> your sign-in account and your portfolio photos are deleted. The salon keeps its team record for you, without a connection to your account.</li>
         </ul>
-        <p>You can also ask for deletion by writing to <a href="mailto:support@getpausa.com">support@getpausa.com</a> or through the page <a href="/delete-account/">https://getpausa.com/delete-account</a>.</p>
+        <p>You can also ask for deletion by writing to <a href="mailto:support@getpausa.com">support@getpausa.com</a> or through the page <a href="/delete-account/">getpausa.com/delete-account</a>.</p>
 
         <h2 id="your-rights">9. Your rights</h2>
-        <p><strong>EU, UK and similar laws.</strong> You have the right to access your data, correct it, delete it, receive it in a portable format, restrict or object to its processing, and withdraw consent at any time. You can also complain to your data protection authority. In Romania, this is the National Supervisory Authority for Personal Data Processing (ANSPDCP).</p>
+        <p><strong>EU, UK and similar laws.</strong> You have the right to access your data, correct it, delete it, receive it in a portable format, restrict or object to its processing, and withdraw consent at any time, for example for consultation forms or the AI assistant. You can object at any time to offer messages by unsubscribing. You can also complain to your data protection authority. In Romania, this is the National Supervisory Authority for Personal Data Processing (ANSPDCP).</p>
         <p><strong>California and other US states.</strong> You have the right to know what personal information we collect and how we use it, to access, correct and delete it, and not to be discriminated against for exercising these rights. We do not sell personal information or share it for cross-context behavioral advertising.</p>
         <p>You can change most of your data directly in the app. For anything else, write to <a href="mailto:support@getpausa.com">support@getpausa.com</a>. We answer within one month, and may need to confirm your identity first.</p>
 
         <h2 id="security">10. Security</h2>
-        <p>Data travels over encrypted connections. Access to each record is restricted by database rules, so that each user sees only the data they are allowed to see. Passwords are stored only in hashed form. No system is perfectly secure; if a breach affects your data, we will notify you and the authorities as the law requires.</p>
+        <p>Data travels over encrypted connections. Access to each record is restricted by database rules, so that each user sees only the data they are allowed to see. Private files, such as before/after photos that are not published, are available only through short-lived links to the users allowed to see them. Passwords are stored only in hashed form. No system is perfectly secure; if a breach affects your data, we will notify you and the authorities as the law requires.</p>
 
         <h2 id="children">11. Children</h2>
         <p>Pausa is not intended for children. You must be at least 16 years old to create a client account, and at least 18 to create a salon or specialist account. If we learn that we have collected data from a child below these ages, we delete it.</p>
 
         <h2 id="device-and-permissions">12. Data on your device and app permissions</h2>
-        <p>The app stores your sign-in session and your preferences (language, theme) on your device. It does not use tracking cookies. The app asks for these permissions only when needed, and you can withdraw them in your phone's settings:</p>
+        <p>The app stores your sign-in session, your preferences (language, theme) and whether you agreed to use the AI assistant on your device. It does not use tracking cookies. The app asks for these permissions only when needed, and you can withdraw them in your phone's settings:</p>
         <ul>
-          <li><strong>Location:</strong> to show nearby salons, or for a salon to set its map position. Optional.</li>
+          <li><strong>Location:</strong> to show nearby salons and the nearest free times, or for a salon to set its map position. Optional.</li>
           <li><strong>Camera and photos:</strong> only to upload a photo you choose.</li>
           <li><strong>Notifications:</strong> to receive booking updates. Optional.</li>
         </ul>
 
         <h2 id="changes">13. Changes to this policy</h2>
-        <p>If we change this policy, we will update the effective date. For important changes, we will also notify you in the app before they apply.</p>
+        <p>If we change this policy, we will update the date at the top. For important changes, we will also notify you in the app before they apply.</p>
 
         <h2 id="contact">14. Contact</h2>
         <p>The operator of Pausa (company details will be published before launch), <a href="mailto:support@getpausa.com">support@getpausa.com</a>.</p>
